@@ -5,6 +5,12 @@
  * contact numbers, shop address, owner portrait, and real shop photographs.
  */
 
+import heroUniformsImg from '../assets/images/hero_police_uniforms_rack_1796742119210.jpg';
+import shopInteriorImg from '../assets/images/shop_interior_tailoring_atelier_1796742120430.jpg';
+import trousersDetailImg from '../assets/images/khaki_trousers_precision_detail_1796742122328.jpg';
+import ranksDetailImg from '../assets/images/uniform_epaulette_stitch_craft_1796742122604.jpg';
+import designerSuitImg from '../assets/images/bespoke_formal_suit_tailoring_1796742124400.jpg';
+
 export type Language = 'en' | 'hi';
 
 export type GalleryCategoryKey =
@@ -74,14 +80,15 @@ export const businessConfig = {
 
   /**
    * Editable Shop Photography
-   * Replace `primaryUniforms` and `shopInterior` with your actual shop photo paths.
+   * To replace with your real shop photos, place your images in src/assets/images/
+   * and update the imports at the top of this file.
    */
   photos: {
-    primaryUniforms: '/src/assets/images/hero_police_uniforms_rack_1796742119210.jpg',
-    shopInterior: '/src/assets/images/shop_interior_tailoring_atelier_1796742120430.jpg',
-    trousersDetail: '/src/assets/images/khaki_trousers_precision_detail_1796742122328.jpg',
-    ranksDetail: '/src/assets/images/uniform_epaulette_stitch_craft_1796742122604.jpg',
-    designerSuit: '/src/assets/images/bespoke_formal_suit_tailoring_1796742124400.jpg',
+    primaryUniforms: heroUniformsImg,
+    shopInterior: shopInteriorImg,
+    trousersDetail: trousersDetailImg,
+    ranksDetail: ranksDetailImg,
+    designerSuit: designerSuitImg,
   },
 };
 
