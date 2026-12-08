@@ -55,7 +55,7 @@ export function Footer({ language, onSelectService }: FooterProps) {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <a href="#home" className="inline-flex items-center">
-              <ClassicTailorLogo variant="light" />
+              <ClassicTailorLogo variant="light" layout="stacked" />
             </a>
 
             <p className="font-serif text-lg text-[#E8DDC8] italic">

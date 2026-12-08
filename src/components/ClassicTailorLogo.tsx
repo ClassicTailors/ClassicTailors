@@ -1,123 +1,200 @@
+import { useId } from 'react';
+
 interface ClassicTailorLogoProps {
   variant?: 'light' | 'dark';
-  size?: 'sm' | 'md';
+  layout?: 'horizontal' | 'stacked';
 }
 
 /**
- * Custom heritage CT monogram + ClassicTailor wordmark.
- * Features an architectural interlocked C & T crest framed with subtle
- * bespoke stitch detailing.
+ * ClassicTailor Heritage Monogram & Wordmark
+ * Inspired by classic serif bespoke tailoring emblems:
+ * sculpted overlapping "C" & "T", angled sewing needle with eye,
+ * flowing woven thread, spaced serif wordmark, and 4-hole tailor button divider.
  */
 export function ClassicTailorLogo({
   variant = 'dark',
-  size = 'md',
+  layout = 'horizontal',
 }: ClassicTailorLogoProps) {
+  const uid = useId().replace(/:/g, '');
+  const gradId = `ct-gold-${uid}`;
   const isLight = variant === 'light';
-  const markSize = size === 'sm' ? 'w-8 h-8' : 'w-9 h-9';
-  const wordmarkSize = size === 'sm' ? 'text-xl' : 'text-xl sm:text-2xl';
 
-  const frameStroke = isLight ? '#B69A63' : '#172B3A';
-  const frameBg = isLight ? 'rgba(23, 43, 58, 0.72)' : '#172B3A';
-  const letterCColor = '#F7F5EF';
-  const letterTColor = '#B69A63';
-  const stitchColor = isLight ? 'rgba(232, 221, 200, 0.45)' : 'rgba(182, 154, 99, 0.55)';
+  // Metallic gold gradient on dark surfaces; deeper burnished antique bronze-gold on ivory
+  const stops = isLight
+    ? [
+        { offset: '0%', color: '#E8CB8B' },
+        { offset: '38%', color: '#C9A45A' },
+        { offset: '72%', color: '#DFBE7A' },
+        { offset: '100%', color: '#A9833D' },
+      ]
+    : [
+        { offset: '0%', color: '#A68341' },
+        { offset: '45%', color: '#84652D' },
+        { offset: '80%', color: '#9E7D3F' },
+        { offset: '100%', color: '#6E5221' },
+      ];
+
+  const knockoutColor = isLight ? '#172B3A' : '#F7F5EF';
+  const wordmarkColor = isLight ? 'text-[#DFBE7A]' : 'text-[#172B3A]';
+  const buttonFill = `url(#${gradId})`;
+
+  const monogramSvg = (
+    <svg
+      viewBox="0 0 148 94"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={
+        layout === 'stacked'
+          ? 'w-36 sm:w-40 h-auto shrink-0'
+          : 'w-[54px] sm:w-[60px] h-auto shrink-0'
+      }
+    >
+      <defs>
+        <linearGradient id={gradId} x1="8%" y1="6%" x2="92%" y2="94%">
+          {stops.map((stop) => (
+            <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
+          ))}
+        </linearGradient>
+      </defs>
+
+      {/* Sculpted high-contrast serif "C" */}
+      <text
+        x="24"
+        y="74"
+        fill={`url(#${gradId})`}
+        fontFamily="'Cormorant Garamond', Georgia, serif"
+        fontWeight="600"
+        fontSize="86"
+      >
+        C
+      </text>
+
+      {/* Sculpted serif "T" positioned elegantly into the open mouth of the C */}
+      <text
+        x="67"
+        y="86"
+        fill={`url(#${gradId})`}
+        fontFamily="'Cormorant Garamond', Georgia, serif"
+        fontWeight="600"
+        fontSize="74"
+      >
+        T
+      </text>
+
+      {/* Angled sewing needle on the right side of the T */}
+      <g transform="translate(118 46) rotate(29)">
+        {/* Tapered needle body with rounded eye head and fine lower tip */}
+        <path
+          d="M 0 -30 C 2.4 -30 3.2 -26 2.6 -18 L 0.55 29 C 0.3 31 -0.3 31 -0.55 29 L -2.6 -18 C -3.2 -26 -2.4 -30 0 -30 Z"
+          fill={`url(#${gradId})`}
+        />
+        {/* Elongated needle eye cutout */}
+        <ellipse cx="0" cy="-21.5" rx="1.15" ry="4.8" fill={knockoutColor} />
+      </g>
+
+      {/* Thread loop emerging behind/through the needle eye on the right */}
+      <path
+        d="M 129 22 C 122 19 118 23 124 26 C 139 30 144 45 129 56"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Subtle knockout halo where the flowing thread crosses over the T stem */}
+      <path
+        d="M 56 54 C 74 47 93 60 112 52 C 120 48 126 37 130 27"
+        stroke={knockoutColor}
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Main graceful flowing golden thread weaving from the needle eye across T and C to a left tail */}
+      <path
+        d="M 130 27 C 124 41 116 53 102 56 C 85 59 69 49 52 54 C 41 57 38 64 46 69"
+        stroke={`url(#${gradId})`}
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Sweeping lower-left thread flourish tapering cleanly off the base of the C */}
+      <path
+        d="M 45 69 C 31 66 18 71 7 87"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+
+  if (layout === 'stacked') {
+    return (
+      <span className="inline-flex flex-col items-center select-none">
+        {monogramSvg}
+
+        <span
+          className={`mt-1 font-serif text-xl sm:text-2xl font-semibold tracking-[0.18em] leading-none uppercase ${wordmarkColor}`}
+        >
+          CLASSIC TAILOR
+        </span>
+
+        {/* Tapered hairlines flanking the signature 4-hole tailor's button */}
+        <svg
+          viewBox="0 0 220 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          className="w-48 sm:w-52 h-7 mt-1.5"
+        >
+          <defs>
+            <linearGradient id={`${gradId}-rule`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={stops[0].color} stopOpacity="0" />
+              <stop offset="35%" stopColor={stops[0].color} stopOpacity="0.95" />
+              <stop offset="100%" stopColor={stops[1].color} stopOpacity="1" />
+            </linearGradient>
+            <linearGradient id={`${gradId}-rule-r`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={stops[1].color} stopOpacity="1" />
+              <stop offset="65%" stopColor={stops[0].color} stopOpacity="0.95" />
+              <stop offset="100%" stopColor={stops[0].color} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Left tapered line */}
+          <polygon points="8,14 91,12.9 91,15.1" fill={`url(#${gradId}-rule)`} />
+          {/* Right tapered line */}
+          <polygon points="212,14 129,12.9 129,15.1" fill={`url(#${gradId}-rule-r)`} />
+
+          {/* 4-hole classic tailor's button */}
+          <circle cx="110" cy="14" r="11" fill={buttonFill} />
+          <circle
+            cx="110"
+            cy="14"
+            r="8.4"
+            fill="none"
+            stroke={knockoutColor}
+            strokeWidth="1"
+            strokeOpacity="0.65"
+          />
+          <circle cx="107.2" cy="11.2" r="1.45" fill={knockoutColor} />
+          <circle cx="112.8" cy="11.2" r="1.45" fill={knockoutColor} />
+          <circle cx="107.2" cy="16.8" r="1.45" fill={knockoutColor} />
+          <circle cx="112.8" cy="16.8" r="1.45" fill={knockoutColor} />
+        </svg>
+      </span>
+    );
+  }
 
   return (
-    <span className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 select-none">
-      <svg
-        viewBox="0 0 44 44"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className={`${markSize} shrink-0`}
-      >
-        {/* Outer architectural emblem frame */}
-        <rect
-          x="1.5"
-          y="1.5"
-          width="41"
-          height="41"
-          rx="2"
-          fill={frameBg}
-          stroke={frameStroke}
-          strokeWidth="1.25"
-        />
-        {/* Inner fine tailor-stitch border */}
-        <rect
-          x="4.75"
-          y="4.75"
-          width="34.5"
-          height="34.5"
-          rx="1"
-          stroke={stitchColor}
-          strokeWidth="0.75"
-          strokeDasharray="2.2 2"
-        />
-        {/* Heritage Serif C arc */}
-        <path
-          d="M23.5 13.8C21.8 12.6 19.8 12 17.7 12C12.5 12 8.8 16.2 8.8 22C8.8 27.8 12.5 32 17.7 32C20.1 32 22.1 31.2 23.7 29.7"
-          stroke={letterCColor}
-          strokeWidth="2.1"
-          strokeLinecap="round"
-        />
-        {/* Subtle C upper serif terminal */}
-        <line
-          x1="23.5"
-          y1="11.6"
-          x2="23.5"
-          y2="14.9"
-          stroke={letterCColor}
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        {/* Interlocked Golden T crossbar + stem */}
-        <path
-          d="M19.8 15.2H34.4"
-          stroke={letterTColor}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        {/* T crossbar serifs */}
-        <line
-          x1="19.8"
-          y1="15.2"
-          x2="19.8"
-          y2="17.3"
-          stroke={letterTColor}
-          strokeWidth="1.35"
-          strokeLinecap="round"
-        />
-        <line
-          x1="34.4"
-          y1="15.2"
-          x2="34.4"
-          y2="17.3"
-          stroke={letterTColor}
-          strokeWidth="1.35"
-          strokeLinecap="round"
-        />
-        {/* T vertical stem with subtle needle-eye diamond accent */}
-        <path
-          d="M27.1 15.5V31.6"
-          stroke={letterTColor}
-          strokeWidth="2.1"
-          strokeLinecap="round"
-        />
-        {/* Base serif of T */}
-        <path
-          d="M24.2 31.6H30"
-          stroke={letterTColor}
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-      </svg>
-
+    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
+      {monogramSvg}
       <span
-        className={`font-serif ${wordmarkSize} font-semibold tracking-tight leading-none ${
-          isLight ? 'text-[#F7F5EF]' : 'text-[#172B3A]'
-        }`}
+        className={`font-serif text-lg sm:text-[1.35rem] font-semibold tracking-[0.13em] leading-none uppercase ${wordmarkColor}`}
       >
-        Classic<span className={isLight ? 'text-[#B69A63]' : 'text-[#A68B5B]'}>Tailor</span>
+        CLASSIC TAILOR
       </span>
     </span>
   );
