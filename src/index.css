@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-navy: #172B3A;
+  --color-navy-deep: #101F2A;
+  --color-khaki: #A68B5B;
+  --color-beige: #E8DDC8;
+  --color-ivory: #F7F5EF;
+  --color-charcoal: #292929;
+  --color-gold: #B69A63;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F5EF;
+    color: #292929;
+    scroll-behavior: smooth;
+  }
+
+  html[lang="hi"] body {
+    font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4 {
+    font-family: "Noto Sans Devanagari", "Cormorant Garamond", serif;
+    line-height: 1.28;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B69A63;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Subtle bespoke tailor pattern-drafting hairline grid for ivory sections */
+  .bg-tailor-grid {
+    background-image:
+      linear-gradient(to right, rgba(23, 43, 58, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 43, 58, 0.055) 1px, transparent 1px),
+      linear-gradient(to right, rgba(166, 139, 91, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(166, 139, 91, 0.05) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  /* Subtle bespoke tailor pattern-drafting hairline grid tuned for warm beige sections */
+  .bg-tailor-grid-warm {
+    background-image:
+      linear-gradient(to right, rgba(23, 43, 58, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 43, 58, 0.065) 1px, transparent 1px),
+      linear-gradient(to right, rgba(166, 139, 91, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(166, 139, 91, 0.075) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

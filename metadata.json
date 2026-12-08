@@ -1,0 +1,6 @@
+{
+  "name": "Bespoke Police Uniform Tailors",
+  "description": "Specialized Indian police uniform tailoring, custom stitching, trousers, ranks & insignia detailing, designer suits, and school uniforms crafted with experience and precision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
