@@ -47,7 +47,7 @@ export function ClassicTailorLogo({
       className={
         layout === 'stacked'
           ? 'w-36 sm:w-40 h-auto shrink-0'
-          : 'w-[54px] sm:w-[60px] h-auto shrink-0'
+          : 'w-10 sm:w-[56px] h-auto shrink-0'
       }
     >
       <defs>
@@ -189,10 +189,10 @@ export function ClassicTailorLogo({
   }
 
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
+    <span className="inline-flex items-center gap-1.5 sm:gap-2.5 whitespace-nowrap shrink-0 select-none">
       {monogramSvg}
       <span
-        className={`font-serif text-lg sm:text-[1.35rem] font-semibold tracking-[0.13em] leading-none uppercase ${wordmarkColor}`}
+        className={`font-serif text-[15px] sm:text-[1.35rem] font-semibold tracking-[0.08em] sm:tracking-[0.13em] leading-none uppercase ${wordmarkColor}`}
       >
         CLASSIC TAILOR
       </span>
