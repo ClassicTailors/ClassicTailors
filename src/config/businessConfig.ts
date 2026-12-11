@@ -10,6 +10,7 @@ import shopInteriorImg from '../assets/images/shop_interior_tailoring_atelier_17
 import trousersDetailImg from '../assets/images/khaki_trousers_precision_detail_1796742122328.jpg';
 import ranksDetailImg from '../assets/images/uniform_epaulette_stitch_craft_1796742122604.jpg';
 import designerSuitImg from '../assets/images/bespoke_formal_suit_tailoring_1796742124400.jpg';
+import ownerPortraitImg from '../assets/images/owner_jitendra_verma_portrait_1796997262396.jpg';
 
 export type Language = 'en' | 'hi';
 
@@ -26,15 +27,11 @@ export const businessConfig = {
   businessName: 'ClassicTailor',
   shortMark: 'CT',
 
-  /** Editable Owner Profile */
+  /** Owner Profile */
   owner: {
     name: 'Jitendra Verma aka "Billu"',
     nameHi: 'जितेंद्र वर्मा उर्फ़ "बिल्लू"',
-    /**
-     * Optional: Add the owner's portrait photograph path here
-     * e.g. '/assets/owner-portrait.jpg'
-     */
-    portraitUrl: null as string | null,
+    portraitUrl: ownerPortraitImg as string | null,
   },
 
   /** Contact Information */
@@ -58,12 +55,12 @@ export const businessConfig = {
     addressLine2Hi: 'रकाबगंज, आगरा, उत्तर प्रदेश',
     hours: {
       en: [
-        { days: 'Monday – Saturday', time: '[Opening Time] – [Closing Time]' },
-        { days: 'Sunday', time: '[Closed / By Appointment]' },
+        { days: 'Tuesday – Sunday', time: '[09:00 AM ] - [08:30 PM]' },
+        { days: 'Monday', time: '[09:00 AM] - [05:00 PM]' },
       ],
       hi: [
-        { days: 'सोमवार – शनिवार', time: '[खुलने का समय] – [बंद होने का समय]' },
-        { days: 'रविवार', time: '[अवकाश / पूर्व अपॉइंटमेंट द्वारा]' },
+        { days: 'मंगलवार – रविवार', time: '[सुबह 9 बजे] - [रात के 08:30 बजे]' },
+        { days: 'सोमवार', time: '[सुबह 9 बजे] - [शाम के 5 बजे]' },
       ],
     },
     /**

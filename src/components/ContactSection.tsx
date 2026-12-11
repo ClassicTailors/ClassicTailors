@@ -15,6 +15,7 @@ import {
   Language,
 } from '../config/businessConfig';
 import { translations } from '../config/translations';
+import { ResilientImage } from './ResilientImage';
 
 interface ContactSectionProps {
   language: Language;
@@ -143,8 +144,34 @@ export function ContactSection({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left Column: Shop Details + Google Maps Embed Placeholder */}
-          <div className="lg:col-span-5 space-y-8">
+          {/* Left Column: Owner Card + Shop Details + Locate Shop */}
+          <div className="lg:col-span-5 space-y-6">
+            {businessConfig.owner.portraitUrl && (
+              <div className="flex items-center gap-4 p-4 bg-[#E8DDC8]/40 border border-[#172B3A]/12">
+                <div className="w-16 h-16 shrink-0 overflow-hidden border border-[#172B3A]/20 bg-[#F7F5EF]">
+                  <ResilientImage
+                    src={businessConfig.owner.portraitUrl}
+                    alt={
+                      language === 'hi'
+                        ? businessConfig.owner.nameHi
+                        : businessConfig.owner.name
+                    }
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#A68B5B]">
+                    {translations[language].about.ownerRole}
+                  </p>
+                  <p className="font-serif text-xl font-semibold text-[#172B3A] leading-tight">
+                    {language === 'hi'
+                      ? businessConfig.owner.nameHi
+                      : businessConfig.owner.name}
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="divide-y divide-[#172B3A]/12 border-y border-[#172B3A]/12">
               {/* Phone (All 3 Numbers Displayed) */}
               <div className="py-5 flex items-start gap-4">

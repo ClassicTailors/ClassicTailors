@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ct-gold" x1="8%" y1="6%" x2="92%" y2="94%">
+      <stop offset="0%" stop-color="#EBD197" />
+      <stop offset="45%" stop-color="#C9A45A" />
+      <stop offset="80%" stop-color="#DFBE7A" />
+      <stop offset="100%" stop-color="#A67F38" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Navy emblem tile with subtle antique gold border -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#172B3A" stroke="url(#ct-gold)" stroke-width="2.2" />
+
+  <!-- Bold sculpted serif C -->
+  <text
+    x="10"
+    y="45"
+    fill="url(#ct-gold)"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="38"
+  >C</text>
+
+  <!-- Sculpted serif T nested beside C -->
+  <text
+    x="29"
+    y="51"
+    fill="url(#ct-gold)"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="34"
+  >T</text>
+
+  <!-- Angled golden sewing needle on right -->
+  <g transform="translate(52 30) rotate(28)">
+    <path
+      d="M 0 -15 C 1.6 -15 2.1 -12.5 1.7 -8 L 0.4 15 C 0.2 16 -0.2 16 -0.4 15 L -1.7 -8 C -2.1 -12.5 -1.6 -15 0 -15 Z"
+      fill="url(#ct-gold)"
+    />
+    <ellipse cx="0" cy="-10.5" rx="0.8" ry="2.6" fill="#172B3A" />
+  </g>
+
+  <!-- Flowing golden thread crossing cleanly over the T stem -->
+  <path
+    d="M 24 37 C 33 33 43 41 53 29"
+    stroke="#172B3A"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 55 21 C 51 28 46 36 38 37 C 30 38 23 34 15 41 C 11 44 8 49 6 53"
+    stroke="url(#ct-gold)"
+    stroke-width="1.9"
+    stroke-linecap="round"
+  />
+</svg>

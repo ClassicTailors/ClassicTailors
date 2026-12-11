@@ -34,14 +34,14 @@ export function AboutSection({ language }: AboutSectionProps) {
               />
             </div>
 
-            {/* Editable Owner Identity Block */}
-            <div className="flex items-center gap-5 p-5 sm:p-6 bg-[#E8DDC8]/40 border border-[#172B3A]/12">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 overflow-hidden border border-[#172B3A]/18 bg-[#F7F5EF] flex items-center justify-center">
+            {/* Owner Identity Block */}
+            <div className="flex items-center gap-5 p-5 sm:p-6 bg-[#E8DDC8]/45 border border-[#172B3A]/15">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 overflow-hidden border border-[#172B3A]/25 bg-[#F7F5EF] flex items-center justify-center">
                 {businessConfig.owner.portraitUrl ? (
                   <ResilientImage
                     src={businessConfig.owner.portraitUrl}
                     alt={ownerDisplayName}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center text-[#172B3A]/55 text-center px-1">
